@@ -1,3 +1,3 @@
-* [Inicio](Home.md)
-* [Puesta a punto](Puesta-a-punto.md)
-* [Empezamos](01---Empezamos.md)
+* [Inicio](https://github.com/crisconru/calculadora-tdd/wiki)
+* [Puesta a punto](https://github.com/crisconru/calculadora-tdd/wiki/Puesta-a-punto)
+* [Empezamos](https://github.com/crisconru/calculadora-tdd/wiki/01---Empezamos)
