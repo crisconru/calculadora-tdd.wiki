@@ -13,7 +13,9 @@ La forma que vamos a usar para desarrollar algo es la siguiente:
 4. Volvemos a ejecutar y vemos que lo pasa. Si falla el test, volvemos a ejecutar los puntos 3 y 4 hasta que todo está correcto.
 
 # Primera funcionalidad
-Vamos a empezar por hacer que nuestra calculadora sume. Dentro de **test**, creamos el fichero **suma.py**. Vale, ya estamos listos para ejecutar nuestro primer test ¿como lo hacemos? Desde nuestra carpeta de proyecto (calculadora-tdd),  podemos introducir introducimos el siguiente comando por la terminal  
+Vamos a empezar por hacer que nuestra calculadora sume. Dentro de **test**, creamos el fichero **suma.py**.  
+[Estructura](img/01-estructura.png)
+Vale, ya estamos listos para ejecutar nuestro primer test ¿como lo hacemos? Desde nuestra carpeta de proyecto (calculadora-tdd),  podemos introducir introducimos el siguiente comando por la terminal  
 `pytest`  
 Esto ejecutará todos los tests que hayas creado secuencialmente. Si solo queremos ejecutar los test dedicados a la suma, ejecutaremos el comando  
 `pytest test/suma.py`  
