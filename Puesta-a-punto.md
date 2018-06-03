@@ -1,0 +1,1 @@
+Vamos a poner a punto la maquinaria para empezar a aprender Python ya. 
