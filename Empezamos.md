@@ -28,5 +28,26 @@ platform darwin -- Python 3.6.2, pytest-3.6.0, py-1.5.3, pluggy-0.6.0
 rootdir: /Users/crisconru/Programas/calculadora-tdd, inifile:
 collected 0 items
 ```  
+No tenemos ningún error, lógico, porque nuestro fichero de test está vacía, vamos a empezar por importar el fichero de nuestro código fuente, **calculadora.py**.  
+`from src import calculadora`  
+Y ejecutamos el test.
+```bash
+========================================================================= test session starts ==========================================================================
+platform darwin -- Python 3.6.2, pytest-3.6.0, py-1.5.3, pluggy-0.6.0
+rootdir: /Users/crisconru/Programas/calculadora-tdd, inifile:
+collected 0 items / 1 errors
+
+================================================================================ ERRORS ================================================================================
+____________________________________________________________________ ERROR collecting test/suma.py _____________________________________________________________________
+ImportError while importing test module '/Users/crisconru/Programas/calculadora-tdd/test/suma.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+test/suma.py:1: in <module>
+    from src import calculadora
+E   ModuleNotFoundError: No module named 'src'
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 1 errors during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+======================================================================= 1 error in 0.19 seconds ========================================================================
+```  
+Ya tenemos el primer error. 
 Empezamos por cambiar a la rama **01-hola-mundo**.  
 `git checkout 01-hola-mundo`
