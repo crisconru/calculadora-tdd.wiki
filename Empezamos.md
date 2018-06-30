@@ -2,7 +2,7 @@
 Vamos a empezar por crear dos carpetas:  
 
 * **src** - viene de "source", que en inglés significa fuente. Es decir ahí estará el [código fuente](https://es.wikipedia.org/wiki/C%C3%B3digo_fuente) de nuestro programa. Se puede llamar como queráis, simplemente hay que tener en cuenta que ahí dentro irá el código fuente. Es típico llamarlo src o como llaméis al programa, por ejemplo **calculadora** sería un buen candidato.
-* **test** - Aquí vamos a poner las pruebas sobre nuestro código, y van a guiar el desarrollo del programa.  
+* **tests** - Aquí vamos a poner las pruebas sobre nuestro código, y van a guiar el desarrollo del programa.  
 
 # Forma de desarrollar
 La forma que vamos a usar para desarrollar algo es la siguiente:
@@ -13,27 +13,33 @@ La forma que vamos a usar para desarrollar algo es la siguiente:
 4. Volvemos a ejecutar y comprobamos que lo pasa.
 5. Si falla el test, modificamos el código hasta que pase el test (a esto se le llama [refactorizar](https://es.wikipedia.org/wiki/Refactorizaci%C3%B3n)).
 
-Este bucle se tiene que ir repitiendo hasta que consigamos acabar nuestro programa. Simplemente tenemos que tener en cuenta es que para cada cosa que vayamos a desarrollar, primero va el test y luego el código. Hasta que no se pasen los tests, no se sigue.
+Este bucle se tiene que ir repitiendo hasta que consigamos acabar nuestro programa. Simplemente tenemos que tener en cuenta que para cada cosa que vayamos a desarrollar, primero va el test y luego el código. Hasta que no se pasen los tests, no se sigue.
 
 # Primera funcionalidad
-Vamos a empezar por hacer que nuestra calculadora sume. Dentro de **test**, creamos el fichero **test_suma.py** (así es como pytest va a saber que es un fichero de test).  
+Vamos a empezar por hacer que nuestra calculadora sume. Dentro de **tests**, creamos el fichero **test_suma.py** (así es como pytest va a saber que es un fichero de test, si se llama **test_*.py**).  
 
 <center><img alt="Estructura" src="img/01-estructura.png"></center>  
 
-Vale, ya estamos listos para ejecutar nuestro primer test ¿como lo hacemos? Desde nuestra carpeta de proyecto (calculadora-tdd), introducimos el siguiente comando por la terminal  
+Vale, ya estamos listos para ejecutar nuestro primer test ¿como lo hacemos? Desde nuestra carpeta de proyecto (calculadora-tdd), podemos introducir dos comandos  
 `pytest`  
-Esto ejecutará todos los tests que hayas creado secuencialmente. Y nos dará una salida parecida a esto  
+o  
+`python -m pytest`  
+El primer comando es más cómodo, pero hay un [bug detectado que afecta desde Python 3.6 en adelante](https://github.com/pytest-dev/pytest/issues/2287) (yo por ejemplo estoy usando Python 3.7), así que yo usaré el segundo comando.
+Estos comandos ejecutarán todos los tests que hayas creado secuencialmente, dando una salida parecida a esto  
 ```bash
+python -m pytest
 ========================================================================= test session starts ==========================================================================
 platform darwin -- Python 3.7.0, pytest-3.6.2, py-1.5.4, pluggy-0.6.0
 rootdir: /Users/crisconru/Programas/calculadora-tdd, inifile:
 collected 0 items
 
+===================================================================== no tests ran in 0.04 seconds =====================================================================
 ```  
-No tenemos ningún error ¡¡¡LÓGICO!!! Nuestro fichero de test está vacío, vamos a empezar por importar el fichero de nuestro código fuente, **calculadora.py**.  
+No tenemos ningún error ¡¡¡LÓGICO!!! Nuestro fichero de test está vacío, vamos a empezar por importar el fichero de nuestro código fuente, **calculadora.py**. Más adelante explicaremos bien como se importan ficheros/paquetes/etc. Ahora mismo simplemente introducimos el siguiente comando (que tiene bastante lógica, **de src importa calculadora**).  
 `from src import calculadora`  
 Y ejecutamos el test.
 ```bash
+python -m pytest
 ========================================================================= test session starts ==========================================================================
 platform darwin -- Python 3.7.0, pytest-3.6.2, py-1.5.4, pluggy-0.6.0
 rootdir: /Users/crisconru/Programas/calculadora-tdd, inifile:
@@ -45,11 +51,28 @@ ImportError while importing test module '/Users/crisconru/Programas/calculadora-
 Hint: make sure your test modules/packages have valid Python names.
 Traceback:
 tests/test_suma.py:1: in <module>
-    import calculadora
-E   ModuleNotFoundError: No module named 'calculadora'
+    from src import calculadora
+E   ImportError: cannot import name 'calculadora' from 'src' (unknown location)
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 1 errors during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ======================================================================= 1 error in 0.17 seconds ========================================================================
 ```  
-Ya tenemos el primer error. Vamos a empezar a escribir código. Lo primero es crear dentro de la carpeta **src** un fichero llamado **__init__.py**. Este fichero hay que dejarlo vacío, y es solo para que Python, internamente, sepa que esta es una carpetica con ficheros de Python. Luego creamos el fichero **calculadora.py**. Procedemos ahora a ejecutar el test.
+Ya tenemos el primer error, vamos a empezar a escribir código. Si nos fijamos, en la última línea nos dice Python cual es el problema  
+`ImportError: cannot import name 'calculadora' from 'src' (unknown location)`  
+Error importando, no puede importar calculadora desde src. Lo primero es crear dentro de la carpeta **src** un fichero llamado **__init__.py**. Este fichero hay que dejarlo vacío, y es solo para que Python sepa que esta es una carpetica con ficheros de Python (los que acaban con **.py**). Luego creamos el fichero **calculadora.py**.  
 
-**VICTOR, solo me rula el test si hago `pytest -pyargs src`, sino, me como un mojón**
+<center><img alt="Estructura completa del programa" src="img/02-estructura.png"></center>  
+
+Procedemos ahora a ejecutar el test
+```bash
+python -m pytest
+========================================================================= test session starts ==========================================================================
+platform darwin -- Python 3.7.0, pytest-3.6.2, py-1.5.4, pluggy-0.6.0
+rootdir: /Users/crisconru/Programas/calculadora-tdd, inifile:
+collected 0 items
+
+===================================================================== no tests ran in 0.01 seconds =====================================================================
+```
+*Et voilà!*, ya hemos hecho la primera iteración ¿Seguimos no?  
+
+Para poder ver el resultado de lo que hemos hecho, desde la carpeta del repositorio abro la rama git **01-empezamos**, esto se hace escribiendo  
+`git checkout 01-empezamos`  
